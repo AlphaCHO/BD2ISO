@@ -1,8 +1,11 @@
 # BD2ISO
 
-Create a **UDF 2.50 ISO** from a readable Blu-ray or UHD Blu-ray folder on Windows x64. The portable app writes the image locally and reads every file back before publishing the result.
+<a id="zh"></a>
+**English** · [简体中文](README.zh-CN.md)
 
-**[Download BD2ISO.exe](https://github.com/AlphaCHO/BD2ISO/releases/latest/download/BD2ISO.exe)** · [Portable ZIP and checksums](https://github.com/AlphaCHO/BD2ISO/releases/latest) · [简体中文](#zh) · [User guide and CLI](native/README.md) · [Build from source](#build) · [MIT license](LICENSE)
+Create a **UDF 2.50 ISO** from a Blu-ray or UHD Blu-ray folder on Windows x64. BD2ISO runs without installation and verifies every file before saving the finished image.
+
+**[Download BD2ISO.exe](https://github.com/AlphaCHO/BD2ISO/releases/latest/download/BD2ISO.exe)** · [Portable ZIP and checksums](https://github.com/AlphaCHO/BD2ISO/releases/latest) · [User guide and CLI](native/README.md) · [Build from source](#build)
 
 ## Create an ISO
 
@@ -11,9 +14,9 @@ Create a **UDF 2.50 ISO** from a readable Blu-ray or UHD Blu-ray folder on Windo
 3. Choose a title from the disc metadata. Edit **Volume label** and **ISO file name** independently. For example, the label `North-Star: Open Horizons` suggests `North-Star - Open Horizons.iso` on Windows.
 4. Choose an output folder outside the source and click **Create ISO**. Keep the source unchanged until the job finishes.
 
-BD2ISO hashes the source in blocks as it writes. It then parses the ISO independently, checks its structure and verifies the SHA-256 hashes of all file data read back from the image. **Compare all files** reads the current source and compares it byte for byte with the ISO. Existing destination files are never replaced.
+BD2ISO hashes the source in blocks as it writes. It then parses the ISO independently, checks its structure and compares the SHA-256 hash of each block with the source hash recorded during copying. **Compare all files** reads the current source and compares it byte for byte with the ISO. Existing destination files are never replaced.
 
-### Scope
+## Supported discs and limitations
 
 - Use complete, readable 2D disc folders. BD2ISO does not decrypt or transcode content. It rejects 3D SSIF layouts.
 - File data is preserved. Timestamps, sector locations and total image size can differ from an original disc.
@@ -43,14 +46,3 @@ See [Releasing BD2ISO](RELEASING.md) for version checks, tagging and draft relea
 ## License
 
 Copyright (c) 2026 AlphaCHO. Distributed under the [MIT License](LICENSE). The standalone executable includes the full notice, available via `BD2ISO.exe --license`.
-
-<a id="zh"></a>
-## 简体中文
-
-BD2ISO 可将可直接读取的 2D 蓝光或 UHD 蓝光目录打包为 UDF 2.50 ISO。Windows x64 便携版解压后即可运行，无需安装其他制盘软件。
-
-拖入电影目录或其中的 `BDMV`，选择盘名，按需分别修改卷标和 ISO 文件名。把输出目录设在源目录之外，点击 **Create ISO**。程序会保留 `BDMV` 及同级的 `CERTIFICATE` 目录，忽略根目录中的外挂封面等附属文件。
-
-生成后程序会自动回读全部文件，核对分块 SHA-256。要重新读取当前源文件并逐字节核对，请点击 **Compare all files**。程序不解密、不转码，不支持 3D SSIF。当前界面为英文。
-
-[直接下载 EXE](https://github.com/AlphaCHO/BD2ISO/releases/latest/download/BD2ISO.exe) · [下载 ZIP 和 SHA-256 校验值](https://github.com/AlphaCHO/BD2ISO/releases/latest) · [本机编译](#build) · [MIT 许可证](LICENSE)
