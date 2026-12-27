@@ -1,6 +1,6 @@
 # BD2ISO
 
-[English](README.md) · **简体中文**
+[English](https://github.com/AlphaCHO/BD2ISO#readme) · **简体中文**
 
 BD2ISO 可在 Windows x64 上将蓝光或 UHD 蓝光文件夹打包成 **UDF 2.50 ISO**。程序免安装，回读并校验全部文件后才保存成品。
 
