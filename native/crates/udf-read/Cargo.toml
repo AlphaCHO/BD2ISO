@@ -1,0 +1,7 @@
+[package]
+name = "udf-read"
+version = "0.2.0"
+edition = "2024"
+license.workspace = true
+publish = false
+description = "Independent, read-only verification of BD2ISO UDF 2.50 images"

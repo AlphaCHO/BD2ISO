@@ -1,0 +1,15 @@
+[package]
+name = "bd2iso"
+version = "0.3.0"
+edition = "2024"
+license.workspace = true
+publish = false
+
+[[bin]]
+name = "BD2ISO"
+path = "src/main.rs"
+
+[dependencies]
+job = { path = "../job" }
+disc = { path = "../disc" }
+udf-write = { path = "../udf-write" }

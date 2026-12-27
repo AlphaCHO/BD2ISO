@@ -1,0 +1,27 @@
+# Local planning, old code, release bundles and private verification data
+/PLAN.md
+/legacy/
+/dist/
+/outputs/
+target/
+*.exe
+*.pdb
+*.zip
+*.partial
+*.log
+
+# Disc media and download metadata
+BDMV/
+CERTIFICATE/
+*.iso
+*.m2ts
+*.torrent
+*.fastresume
+
+# Local environment
+.env
+.env.*
+/.codex/
+/.idea/
+/.vscode/
+Thumbs.db

@@ -1,0 +1,6 @@
+[package]
+name = "udf-write"
+edition = "2024"
+version = "0.2.0"
+license.workspace = true
+publish = false

@@ -1,0 +1,11 @@
+[package]
+name = "job"
+version = "0.3.0"
+edition = "2024"
+license.workspace = true
+publish = false
+
+[dependencies]
+disc = { path = "../disc" }
+udf-write = { path = "../udf-write" }
+udf-read = { path = "../udf-read" }
