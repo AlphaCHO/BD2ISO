@@ -1,4 +1,4 @@
-# BD2ISO 0.3.0 for Windows x64
+# BD2ISO 0.3.1 for Windows x64
 
 Create a read-only UDF 2.50 ISO from a complete, readable 2D Blu-ray or UHD folder. Run **BD2ISO.exe** directly. Writing and verification use built-in Rust code. No installation, network, administrator account, mounted drive or third-party disc software is needed.
 

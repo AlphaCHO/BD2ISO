@@ -1,23 +1,15 @@
 //! Keep native list, keyboard navigation and focus handling. Only strengthen
 //! the closed field, including its otherwise faint disabled state.
 use super::{
-    BLUE, DrawTextW, FillRect, GetStockObject, H, HINT, INK, Rect, SendMessageW, SetBkMode,
-    SetDCBrushColor, SetTextColor, WHITE, Window, text, wide,
+    BLUE, DefSubclassProc, DrawTextW, FillRect, GetClientRect, GetDC, GetStockObject, H, HINT, INK,
+    Rect, ReleaseDC, RemoveWindowSubclass, SendMessageW, SetBkMode, SetDCBrushColor, SetTextColor,
+    SetWindowSubclass, WHITE, WM_NCDESTROY, WM_PRINTCLIENT, Window, text, wide,
 };
 
-type Subclass = unsafe extern "system" fn(H, u32, usize, isize, usize, usize) -> isize;
 const WM_PAINT: u32 = 0x000f;
-const WM_NCDESTROY: u32 = 0x0082;
-const WM_PRINTCLIENT: u32 = 0x0318;
 const WM_PRINT: u32 = 0x0317;
 const FRAME: u32 = 0x97816b; // COLORREF for #6b8197
 
-#[link(name = "comctl32")]
-unsafe extern "system" {
-    fn SetWindowSubclass(hwnd: H, proc: Subclass, id: usize, data: usize) -> i32;
-    fn RemoveWindowSubclass(hwnd: H, proc: Subclass, id: usize) -> i32;
-    fn DefSubclassProc(hwnd: H, msg: u32, w: usize, l: isize) -> isize;
-}
 #[repr(C)]
 struct HighContrast {
     size: u32,
@@ -26,9 +18,6 @@ struct HighContrast {
 }
 #[link(name = "user32")]
 unsafe extern "system" {
-    fn GetClientRect(h: H, rect: *mut Rect) -> i32;
-    fn GetDC(h: H) -> H;
-    fn ReleaseDC(h: H, dc: H) -> i32;
     fn GetFocus() -> H;
     fn IsWindowEnabled(h: H) -> i32;
     fn FrameRect(dc: H, r: *const Rect, brush: H) -> i32;

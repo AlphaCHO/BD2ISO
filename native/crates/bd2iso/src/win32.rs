@@ -7,9 +7,15 @@ use std::{
     path::{Path, PathBuf},
     ptr::{null, null_mut},
 };
+mod edit;
+#[cfg(test)]
+mod edit_tests;
 mod title_picker;
 type H = isize;
 type Ptr = *const u16;
+type Subclass = unsafe extern "system" fn(H, u32, usize, isize, usize, usize) -> isize;
+const WM_NCDESTROY: u32 = 0x0082;
+const WM_PRINTCLIENT: u32 = 0x0318;
 const EVENT: u32 = 0x8001;
 const DROP: u32 = 0x8002;
 const EXIT: u32 = 0x8003;
@@ -106,6 +112,9 @@ unsafe extern "system" {
     fn DestroyWindow(h: H) -> i32;
     fn ShowWindow(h: H, how: i32) -> i32;
     fn SetFocus(h: H) -> H;
+    fn GetClientRect(h: H, rect: *mut Rect) -> i32;
+    fn GetDC(h: H) -> H;
+    fn ReleaseDC(h: H, dc: H) -> i32;
     fn GetDlgItem(parent: H, id: i32) -> H;
     fn GetDlgCtrlID(h: H) -> i32;
     fn SendMessageW(h: H, m: u32, w: usize, l: isize) -> isize;
@@ -168,6 +177,14 @@ unsafe extern "system" {
 #[link(name = "comctl32")]
 unsafe extern "system" {
     fn InitCommonControlsEx(p: *const [u32; 2]) -> i32;
+    fn SetWindowSubclass(hwnd: H, proc: Subclass, id: usize, data: usize) -> i32;
+    fn RemoveWindowSubclass(hwnd: H, proc: Subclass, id: usize) -> i32;
+    fn DefSubclassProc(hwnd: H, msg: u32, w: usize, l: isize) -> isize;
+}
+#[link(name = "uxtheme")]
+unsafe extern "system" {
+    fn BufferedPaintInit() -> i32;
+    fn BufferedPaintUnInit() -> i32;
 }
 
 fn wide(s: &str) -> Vec<u16> {
@@ -251,6 +268,7 @@ pub struct Window {
     fonts: [H; 4],
     scale: f32,
     brush: H,
+    buffered_paint: bool,
 }
 impl Window {
     pub fn new(width: i32, height: i32) -> Self {
@@ -332,6 +350,7 @@ impl Window {
                 fonts,
                 scale,
                 brush,
+                buffered_paint: BufferedPaintInit() >= 0,
             }
         }
     }
@@ -374,6 +393,9 @@ impl Window {
             SendMessageW(item, 0x30, self.fonts[font] as usize, 1);
             if kind == "EDIT" {
                 SendMessageW(item, 0xd3, 3, px(6) as H * 0x10001);
+                if self.buffered_paint {
+                    SetWindowSubclass(item, edit::drag_selection, id, 0);
+                }
             }
         }
     }
@@ -469,6 +491,9 @@ impl Drop for Window {
     fn drop(&mut self) {
         unsafe {
             DestroyWindow(self.h);
+            if self.buffered_paint {
+                BufferedPaintUnInit();
+            }
             for f in self.fonts {
                 DeleteObject(f);
             }
